@@ -24,15 +24,12 @@ A chatbot built with LangGraph and Streamlit, powered by the Groq API. Replies a
 
 ### Chat interface
 
-![Chat interface](screenshots/chat.png)
+<img width="959" height="437" alt="image" src="https://github.com/user-attachments/assets/6ffbb030-d8db-49d1-8f17-ea5fdb0136f7" />
+
 
 ### Conversation memory
+<img width="959" height="434" alt="image" src="https://github.com/user-attachments/assets/cc8f19f7-accc-464f-a3cd-9ec51ff88948" />
 
-![Conversation memory](screenshots/memory.png)
-
-### LangSmith trace
-
-![LangSmith trace](screenshots/trace.png)
 
 ## Getting started
 
