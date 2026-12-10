@@ -1,10 +1,15 @@
-# LangGraph Chatbot
+# ChatGPT
 
-A chatbot built with LangGraph and Streamlit, powered by the Groq API. Replies appear word by word, and conversations are saved locally in SQLite.
+A conversational assistant powered by LangGraph and Groq, with a React + Vite frontend connected to a FastAPI backend. The existing Streamlit app remains available during the transition.
 
 ## Features
 
-- Chat interface built with Streamlit
+- Chat interface built with React and Vite
+- FastAPI chat API with streamed replies
+- Saved conversations backed by the existing SQLite chat history
+- Temporary chats that are not persisted
+- DuckDuckGo search with five-minute in-memory result caching
+- Existing Streamlit chat interface during migration
 - Word-by-word replies
 - Conversation memory that survives restarts
 - Multiple conversations, separated by chat name
@@ -16,7 +21,9 @@ A chatbot built with LangGraph and Streamlit, powered by the Groq API. Replies a
 |---|---|
 | Workflow | LangGraph |
 | Model | `openai/gpt-oss-120b` on Groq |
-| Frontend | Streamlit |
+| Frontend | React + Vite |
+| API | FastAPI |
+| Existing frontend | Streamlit |
 | Memory | SQLite |
 | Tracing | LangSmith |
 
@@ -29,7 +36,6 @@ A chatbot built with LangGraph and Streamlit, powered by the Groq API. Replies a
 
 ### Conversation memory
 <img width="959" height="434" alt="image" src="https://github.com/user-attachments/assets/cc8f19f7-accc-464f-a3cd-9ec51ff88948" />
-
 
 ## Getting started
 
@@ -65,7 +71,39 @@ LANGSMITH_PROJECT=langgraph-chatbot
 
 Leave out the LangSmith lines if you don't want tracing. Never commit this file.
 
-## Usage
+## React + FastAPI application
+
+Start the API from the project root:
+
+```powershell
+python -m uvicorn backend.app.main:app --reload --host 127.0.0.1 --port 8000
+```
+
+In a second terminal, start the frontend:
+
+```powershell
+cd frontend
+npm.cmd install
+npm.cmd run dev
+```
+
+Open the Vite URL shown in the terminal (usually http://localhost:5173). The frontend proxies API requests to `http://127.0.0.1:8000`.
+
+From the `frontend` directory, build the frontend for production with:
+
+```powershell
+npm.cmd run build
+```
+
+Run the backend tests from the project root with:
+
+```powershell
+python -m unittest discover -s backend/tests -v
+```
+
+## Existing Streamlit app
+
+The Streamlit app remains available while the React frontend and API are being integrated.
 
 Run the web app:
 
@@ -85,11 +123,20 @@ python chatbot.py
 
 ```
 langgraph-chatbot/
-├── app.py             # Streamlit frontend
-├── chatbot.py         # LangGraph backend and memory
-├── requirements.txt   # Dependencies
-├── screenshots/       # Images used in this README
-├── .gitignore
+├── backend/
+│   ├── app/
+│   │   ├── controllers/  # FastAPI route handlers
+│   │   ├── core/         # Configuration and environment
+│   │   ├── models/       # Request and response schemas
+│   │   ├── repositories/ # LangGraph checkpoint access
+│   │   ├── services/     # Chat orchestration and graph
+│   │   └── main.py       # FastAPI application
+│   └── tests/
+├── frontend/             # React + Vite application
+├── api.py                # Compatibility entry point
+├── app.py                # Existing Streamlit frontend
+├── chatbot.py            # Compatibility exports and CLI
+├── requirements.txt      # Python dependencies
 └── README.md
 ```
 

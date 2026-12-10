@@ -2,3 +2,5 @@
 .venv/
 __pycache__/
 chat_memory.db*
+node_modules/
+frontend/dist/
